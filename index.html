@@ -179,9 +179,7 @@
       font-weight: 700;
     }
 
-    .auth-card {
-      border: 2px solid var(--border);
-    }
+    .auth-card { border: 2px solid var(--border); }
 
     .auth-title-row {
       display: flex;
@@ -217,9 +215,7 @@
       border-color: var(--accent);
     }
 
-    .auth-row {
-      margin-bottom: 16px;
-    }
+    .auth-row { margin-bottom: 16px; }
 
     .auth-label {
       font-size: 1rem;
@@ -249,11 +245,7 @@
       transition: all 0.2s;
     }
 
-    .btn-secondary:hover { 
-      background-color: #dbeafe; 
-      border-color: #60a5fa;
-    }
-
+    .btn-secondary:hover { background-color: #dbeafe; border-color: #60a5fa; }
     .btn-secondary:disabled { cursor: not-allowed; opacity: 0.6; }
 
     .auth-status-bar {
@@ -314,17 +306,13 @@
       line-height: 1.7;
     }
 
-    .form-tips-card ul {
-      margin-left: 22px;
-      margin-top: 4px;
-    }
+    .form-tips-card ul { margin-left: 22px; margin-top: 4px; }
 
     .instructor-card {
       border: 1.5px solid #cbd5e1;
       animation: fadeIn 0.25s ease-in-out;
     }
 
-    /* 錯誤標示時的卡片特效 */
     .instructor-card.has-error {
       border: 2.5px solid var(--error);
       box-shadow: 0 0 15px rgba(220, 38, 38, 0.25);
@@ -485,11 +473,7 @@
       cursor: pointer;
     }
 
-    .copy-box input {
-      width: 20px;
-      height: 20px;
-      cursor: pointer;
-    }
+    .copy-box input { width: 20px; height: 20px; cursor: pointer; }
 
     .reminder-card {
       background: #fffbeb;
@@ -513,33 +497,12 @@
       gap: 6px;
     }
 
-    .reminder-list {
-      margin-left: 22px;
-      padding-left: 0;
-    }
+    .reminder-list { margin-left: 22px; padding-left: 0; }
+    .reminder-list > li { margin-bottom: 10px; }
+    .reminder-sub-list { list-style-type: none; margin-left: 0; padding-left: 0; margin-top: 6px; }
+    .reminder-sub-list li { margin-bottom: 6px; color: #334155; }
 
-    .reminder-list > li {
-      margin-bottom: 10px;
-    }
-
-    .reminder-sub-list {
-      list-style-type: none;
-      margin-left: 0;
-      padding-left: 0;
-      margin-top: 6px;
-    }
-
-    .reminder-sub-list li {
-      margin-bottom: 6px;
-      color: #334155;
-    }
-
-    .phone-link {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 700;
-    }
-
+    .phone-link { color: var(--primary); text-decoration: none; font-weight: 700; }
     .phone-link:hover { text-decoration: underline; }
 
     .btn-add {
@@ -556,11 +519,7 @@
       transition: all 0.2s;
     }
 
-    .btn-add:hover { 
-      background: #f1f5f9; 
-      border-color: var(--primary);
-      color: var(--primary);
-    }
+    .btn-add:hover { background: #f1f5f9; border-color: var(--primary); color: var(--primary); }
 
     .btn-del {
       background: #fee2e2;
@@ -614,16 +573,13 @@
     
     <div class="notice-card">
       <div class="notice-title">📌 報名注意事項</div>
-      
       <div class="notice-highlight">
         ⚠ <strong>重要提醒：</strong>本表由<strong>【單位指定窗口統一報名】</strong>，不開放個人報名。
       </div>
-
       <ol class="notice-numbered-list">
         <li>填寫報名表之前，請確認所有參加培訓師資都經<strong>單位負責經理核准</strong>。</li>
         <li>報名截止日：<span class="hl-badge">2026/12/31 (四)</span>。</li>
       </ol>
-
       <ul class="notice-list">
         <li>首次填寫請選擇單位並以窗口 Gmail 綁定認證；之後該單位將僅限該 Gmail 登入修改。</li>
       </ul>
@@ -633,6 +589,7 @@
   <div class="auth-card" id="authCard">
     <div class="auth-title-row" id="authHeaderTitleRow">
       <div class="auth-title" id="authHeaderTitle">🔐 單位窗口身分確認與登入</div>
+      <!-- 正式上線若不需管理員測試，可直接移除下方這行 button -->
       <button type="button" class="btn-admin-bypass" onclick="adminQuickBypass()">🛠 管理員測試</button>
     </div>
 
@@ -685,10 +642,10 @@
           <option value="德化文德">德化文德</option>
           <option value="德宣">德宣</option>
           <option value="聚德">聚德</option>
+          <option value="化星">化星</option>
         </select>
       </div>
       
-      <!-- 新增：單位窗口姓名 -->
       <div class="auth-row">
         <label class="auth-label">2. 請輸入單位窗口姓名<span style="color:#e11d48;">*</span></label>
         <div class="auth-input-group">
@@ -717,7 +674,6 @@
   </div>
 
   <div id="formSection">
-    
     <div class="form-tips-card">
       <strong>📝 講師資料填寫須知：</strong>
       <ul>
@@ -760,24 +716,8 @@
 </div>
 
 <script>
-  // ★★★ 請務必在此填寫您的 Web App URL ★★★
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwSc4afS0jDTvVefP36WtGD-dUl3H7hU70mgS3ZXhf72joAIqvkjLvw0pQNoGVARPvC/exec';
-
   const COURSE_OPTIONS = ['明德班', '新民班', '至善班', '經典班', '無講授經驗'];
-
-  const UNIT_MANAGER_MAP = {
-    '和宣': '吳月春', '道恩': '王錦雀', '三重懿德': '周清美', '慈明真善': '鄧月枝',
-    '慈明天慈': '藍綉女', '慈明懷濟': '黃淑雲', '慈明永仁': '林秀春', '慈明忠恕': '呂文慧',
-    '慈明興德': '吳美惠', '慈明慈恩': '', '慈正': '顏月招', '慈愛': '潘昰覦',
-    '德化天樂': '陳榮惠', '德化文德': '陳雅湶', '峨眉': '蔡韶悅', '善生': '廖花',
-    '協和': '盧春財', '玄恩': '陳美蓮', '林口慈慧': '孔淑貞', '武聖道合': '陳平田',
-    '武聖元妙': '張茂癸', '武聖忠孝': '張瑞嬌', '武聖旭德': '洪秀旭', '武聖善化': '施金杰',
-    '武聖慧恩': '陳婕穎', '武聖慧繼': '張文鳳', '武聖義真': '蘇冊', '武聖忠義': '王振興',
-    '聖德': '汪志冀', '永合': '董光雄', '慈聖': '李秋香', '弘德': '董招賢',
-    '易德彌勒': '林順', '易德文化': '林菊', '易德忠德': '洪牡丹', '易德翕玉': '張美英',
-    '道宣': '陳慧鈴', '永誠': '黃秀霞', '板橋慈惠': '李焜照', '聚德': '游進福',
-    '國姓懿德': '陳秀明', '德宣': '黃用臧', '淨心': '周榮輝', '化星': '蕭振華', '天濟': '謝耀宏'
-  };
 
   const SESSION_TIMEOUT_SECONDS = 180;
   const IDLE_WAIT_SECONDS = 10;
@@ -790,27 +730,49 @@
   let cardUniqueId = 0;
   let verifiedEmail = "";
   let verifiedUnit = "";
+  let verifiedManager = ""; // 改由後端驗證成功後回傳該單一單位的經理姓名
   let authToken = "";
 
-  function adminQuickBypass() {
+  // 改為向後端 GAS 驗證管理員金鑰，不在前端寫死密碼與名單
+  async function adminQuickBypass() {
     const key = prompt('請輸入管理員測試金鑰：');
-    if (key === null) return;
-    if (key.trim() === '930121') {
-      const unitSelect = document.getElementById('authUnit');
-      let chosenUnit = unitSelect.value;
-      if (!chosenUnit) {
-        chosenUnit = '和宣'; 
-        unitSelect.value = chosenUnit;
+    if (key === null || !key.trim()) return;
+
+    const unitSelect = document.getElementById('authUnit');
+    let chosenUnit = unitSelect.value || '和宣';
+    unitSelect.value = chosenUnit;
+
+    showAuthStatus('正在驗證管理員金鑰...', 'success');
+
+    try {
+      const resp = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'adminLogin',
+          unit: chosenUnit,
+          adminKey: key.trim()
+        })
+      });
+      const data = await resp.json();
+
+      if (data.result === 'success') {
+        verifiedEmail = 'admin-tester@preview.local';
+        verifiedUnit = chosenUnit;
+        verifiedManager = (data.manager || '').trim();
+        authToken = data.token;
+
+        collapseAuthSection(`🛠 管理員模式預覽中！已代表【${chosenUnit}】跳過驗證載入表單。`);
+        document.getElementById('formSection').style.display = 'block';
+        startSessionTimer();
+        initForm();
+      } else {
+        document.getElementById('authStatus').style.display = 'none';
+        alert(data.message || '金鑰錯誤，無法跳過驗證！');
       }
-      verifiedEmail = 'admin-tester@preview.local';
-      verifiedUnit = chosenUnit;
-      authToken = 'ADMIN_PREVIEW_TOKEN_BYPASS';
-      collapseAuthSection(`🛠 管理員模式預覽中！已代表【${chosenUnit}】跳過驗證載入表單。`);
-      document.getElementById('formSection').style.display = 'block';
-      startSessionTimer();
-      initForm();
-    } else {
-      alert('金鑰錯誤，無法跳過驗證！');
+    } catch (err) {
+      document.getElementById('authStatus').style.display = 'none';
+      alert('連線失敗，無法驗證管理員金鑰。');
     }
   }
 
@@ -896,6 +858,7 @@
       if (data.result === 'success') {
         verifiedEmail = email;
         verifiedUnit = unit;
+        verifiedManager = (data.manager || '').trim(); // 接收後端回傳的該單位經理
         authToken = data.token;
 
         collapseAuthSection(`✔ 身分驗證成功！已代表【${unit}】 (窗口：${windowName}) 登入。`);
@@ -1051,6 +1014,7 @@
 
     verifiedEmail = "";
     verifiedUnit = "";
+    verifiedManager = "";
     authToken = "";
   }
 
@@ -1107,7 +1071,7 @@
 
   function createCardHTML(uid, displayIndex) {
     const isFirst = displayIndex === 1;
-    const defaultManager = (UNIT_MANAGER_MAP[verifiedUnit] || '').trim();
+    const defaultManager = verifiedManager;
     const hasAutoManager = defaultManager !== '';
 
     return `
@@ -1237,7 +1201,6 @@
   function clearError(el) {
     const formGroup = el.closest('.form-group');
     if (formGroup) formGroup.classList.remove('has-error');
-    // 也清除可能加在整張卡片上的 has-error
     const card = el.closest('.instructor-card');
     if (card) card.classList.remove('has-error');
   }
@@ -1343,7 +1306,6 @@
     return isValid;
   }
 
-  // 送出表單 (加入重複姓名檢查)
   document.getElementById('mainForm').addEventListener('submit', async (e) => {
     e.preventDefault();
 
@@ -1355,7 +1317,6 @@
 
     if (!validateForm()) return;
 
-    // ★★★ 2. 檢查表單內有無重複相同的講師姓名 ★★★
     const cards = document.querySelectorAll('.instructor-card');
     const seenNames = new Map();
     let hasDuplicate = false;
@@ -1366,33 +1327,25 @@
       
       if (seenNames.has(name)) {
         alert(`您好，【${verifiedUnit}】的「${name}」講師已經有報名過了，請確認後再報名。`);
-        
-        // 標示目前的重複卡片
         card.classList.add('has-error');
         nameInput.closest('.form-group').classList.add('has-error');
-        
-        // 平滑滾動至重複卡片位置
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         
-        // 將原本已經填寫的另一張卡片也稍微標示
         const origCard = seenNames.get(name);
         origCard.classList.add('has-error');
-        
-        // 幾秒後自動清除紅框提示(或使用者輸入時亦會清除)
         setTimeout(() => {
           card.classList.remove('has-error');
           origCard.classList.remove('has-error');
         }, 4000);
         
         hasDuplicate = true;
-        break; // 停止後續發送動作
+        break;
       }
       seenNames.set(name, card);
     }
 
     if (hasDuplicate) return;
 
-    // 彙整資料進行發送
     const instructors = [];
     cards.forEach(card => {
       const uid = card.id.replace('card-', '');
