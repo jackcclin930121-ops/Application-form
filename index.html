@@ -581,7 +581,7 @@
         <li>報名截止日：<span class="hl-badge">2026/12/31 (四)</span>。</li>
       </ol>
       <ul class="notice-list">
-        <li>首次填寫請選擇單位並以窗口 Gmail 綁定認證；之後該單位將僅限該 Gmail 登入修改。</li>
+        <li>首次填寫請選擇單位並以窗口電子信箱（Email）綁定認證；之後該單位將僅限該信箱登入修改。</li>
       </ul>
     </div>
   </div>
@@ -655,9 +655,9 @@
       </div>
 
       <div class="auth-row">
-        <label class="auth-label">3. 請輸入單位窗口 Gmail 信箱<span style="color:#e11d48;">*</span></label>
+        <label class="auth-label">3. 請輸入單位窗口電子信箱（Email）<span style="color:#e11d48;">*</span></label>
         <div class="auth-input-group">
-          <input type="email" id="authEmail" placeholder="例：example@gmail.com" style="flex: 1; min-width: 220px;">
+          <input type="email" id="authEmail" placeholder="例：example@gmail.com 或單位信箱" style="flex: 1; min-width: 220px;">
           <button type="button" class="btn-secondary" id="btnSendOtp" onclick="sendOtp()">發送驗證碼</button>
         </div>
       </div>
@@ -796,8 +796,9 @@
       nameInput.focus();
       return;
     }
-    if (!email || !email.endsWith('@gmail.com')) {
-      showAuthStatus('請輸入正確的 @gmail.com 信箱！', 'error');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if (!email || !emailRegex.test(email)) {
+      showAuthStatus('請輸入正確的電子信箱格式（例：name@example.com）！', 'error');
       emailInput.focus();
       return;
     }
