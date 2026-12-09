@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>管理員後台 - 2027經典師資培訓</title>
+  <style>
+    :root {
+      --primary: #333333;
+      --primary-hover: #000000;
+      --accent: #9e2a2b;
+      --bg: #f4f0e6;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --border: #dcd3c6;
+      --text-main: #2b2b2b;
+      --text-sub: #595959;
+      --radius: 12px;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --success: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      padding: 32px 18px 120px;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-nav:hover {
+      background: #f8fafc;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-form-jump {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+    }
+
+    .btn-form-jump:hover {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      color: #1e3a8a;
+    }
+
+    .btn-logout {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .card { padding: 20px 16px; }
+    }
+
+    .form-group { display: flex; flex-direction: column; }
+
+    label {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border: 1.8px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(158, 42, 43, 0.15);
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 48px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: #f0fdf4;
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .status-msg.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid #fca5a5;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.98rem;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fcfbf9; }
+
+    .badge-count {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 0.88rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-nav">
+    <a href="index.html" class="btn-nav">← 返回登入首頁</a>
+    <div class="nav-right" id="adminTopActions" style="display: none;">
+      <button type="button" class="btn-nav btn-form-jump" onclick="jumpToFormPage()">📝 前往報名表單頁面</button>
+      <button type="button" class="btn-logout" onclick="adminLogout()">登出管理後台</button>
+    </div>
+  </div>
+
+  <!-- 未驗證金鑰時顯示的登入區塊 -->
+  <div class="card" id="loginCard">
+    <div class="section-title">🔐 管理員身分驗證</div>
+    <div class="form-group" style="margin-bottom: 16px;">
+      <label for="adminKeyInput">請輸入管理員金鑰</label>
+      <input type="password" id="adminKeyInput" placeholder="請輸入 ADMIN_KEY" onkeydown="if(event.key==='Enter') verifyAdminKey()">
+    </div>
+    <button type="button" class="btn-primary" id="btnLogin" onclick="verifyAdminKey()">驗證金鑰</button>
+    <div id="loginStatus" class="status-msg"></div>
+  </div>
+
+  <!-- 驗證通過後顯示的管理功能區塊 -->
+  <div id="adminContent" style="display: none;">
+    <!-- 新增單位與經理區塊 -->
+    <div class="card">
+      <div class="section-title">➕ 新增單位與經理</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="newUnitInput">單位名稱 <span style="color:#e11d48;">*</span></label>
+          <input type="text" id="newUnitInput" placeholder="">
+        </div>
+        <div class="form-group">
+          <label for="newManagerInput">所屬經理（敬稱略，可留空）</label>
+          <input type="text" id="newManagerInput" placeholder="">
+        </div>
+      </div>
+      <button type="button" class="btn-primary" id="btnAddUnit" onclick="addUnitManager()">新增至試算表</button>
+      <div id="addStatus" class="status-msg"></div>
+    </div>
+
+    <!-- 目前單位名冊區塊 -->
+    <div class="card">
+      <div class="section-title">
+        <span>📋 目前已登錄之單位與經理名冊</span>
+        <span class="badge-count" id="unitCountBadge">載入中...</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 70px;">序號</th>
+              <th>單位名稱</th>
+              <th>所屬經理</th>
+            </tr>
+          </thead>
+          <tbody id="unitTableBody">
+            <tr><td colspan="3" style="text-align:center; color:#64748b;">正在讀取試算表資料...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwEXOCiCqPsAutsEP6qPBYIgO2EJNxNbnTJ_OgKfSshGVHbDzgSjXhIXvaku0N7zooQ/exec';
+  let adminToken = sessionStorage.getItem('ADMIN_TOKEN') || '';
+  let cachedUnitList = [];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (adminToken) {
+      enterAdminPanel();
+    }
+  });
+
+  async function verifyAdminKey() {
+    const keyInput = document.getElementById('adminKeyInput');
+    const key = keyInput.value.trim();
+    const btn = document.getElementById('btnLogin');
+
+    if (!key) {
+      showStatus('loginStatus', '請輸入管理員金鑰！', 'error');
+      keyInput.focus();
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = '驗證中...';
+
+    try {
+      const resp = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'adminLogin',
+          unit: '',
+          adminKey: key
+        })
+      });
+      const data = await resp.json();
+
+      if (data.result === 'success') {
+        adminToken = data.token;
+        sessionStorage.setItem('ADMIN_TOKEN', adminToken);
+        keyInput.value = '';
+        enterAdminPanel();
+      } else {
+        showStatus('loginStatus', data.message || '金鑰錯誤', 'error');
+      }
+    } catch (err) {
+      showStatus('loginStatus', '連線失敗，請稍後再試。', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = '驗證金鑰';
+    }
+  }
+
+  function enterAdminPanel() {
+    document.getElementById('loginCard').style.display = 'none';
+    document.getElementById('adminContent').style.display = 'block';
+    document.getElementById('adminTopActions').style.display = 'flex';
+    fetchAdminUnitList();
+  }
+
+  function adminLogout() {
+    sessionStorage.removeItem('ADMIN_TOKEN');
+    adminToken = '';
+    cachedUnitList = [];
+    document.getElementById('adminContent').style.display = 'none';
+    document.getElementById('adminTopActions').style.display = 'none';
+    document.getElementById('loginCard').style.display = 'block';
+    document.getElementById('loginStatus').style.display = 'none';
+  }
+
+  // 直接以名冊第一筆單位代表跳轉至填表單頁面 form.html
+  function jumpToFormPage() {
+    if (!adminToken) {
+      alert('管理員憑證已失效，請重新驗證金鑰！');
+      return;
+    }
+
+    const defaultItem = cachedUnitList[0] || { unit: '和宣', manager: '' };
+
+    sessionStorage.setItem('REG_SESSION', JSON.stringify({
+      verifiedEmail: 'admin-tester@preview.local',
+      verifiedUnit: defaultItem.unit,
+      windowName: '管理員測試',
+      verifiedManager: defaultItem.manager || '',
+      authToken: adminToken,
+      hasHistory: false,
+      instructors: []
+    }));
+
+    window.location.href = 'form.html';
+  }
+
+  async function fetchAdminUnitList() {
+    const tbody = document.getElementById('unitTableBody');
+    try {
+      const resp = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'getAdminUnitList',
+          token: adminToken
+        })
+      });
+      const data = await resp.json();
+
+      if (data.result === 'success') {
+        cachedUnitList = data.list || [];
+        renderUnitTable(cachedUnitList);
+      } else {
+        alert(data.message || '憑證已失效，請重新登入');
+        adminLogout();
+      }
+    } catch (err) {
+      tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#dc2626;">讀取失敗，請重新整理頁面。</td></tr>';
+    }
+  }
+
+  async function addUnitManager() {
+    const unitInput = document.getElementById('newUnitInput');
+    const managerInput = document.getElementById('newManagerInput');
+    const btn = document.getElementById('btnAddUnit');
+
+    const unit = unitInput.value.trim();
+    const manager = managerInput.value.trim();
+
+    if (!unit) {
+      showStatus('addStatus', '請輸入單位名稱！', 'error');
+      unitInput.focus();
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = '寫入試算表中...';
+
+    try {
+      const resp = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'addUnitManager',
+          token: adminToken,
+          unit: unit,
+          manager: manager
+        })
+      });
+      const data = await resp.json();
+
+      if (data.result === 'success') {
+        showStatus('addStatus', `✔ ${data.message}`, 'success');
+        unitInput.value = '';
+        managerInput.value = '';
+        if (Array.isArray(data.list)) {
+          cachedUnitList = data.list;
+          renderUnitTable(cachedUnitList);
+        }
+      } else {
+        showStatus('addStatus', data.message || '新增失敗', 'error');
+        if (data.message && data.message.includes('憑證已失效')) {
+          adminLogout();
+        }
+      }
+    } catch (err) {
+      showStatus('addStatus', '連線失敗，請稍後再試。', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = '新增至試算表';
+    }
+  }
+
+  function renderUnitTable(list) {
+    const tbody = document.getElementById('unitTableBody');
+    const badge = document.getElementById('unitCountBadge');
+    badge.innerText = `共 ${list.length} 個單位`;
+
+    if (list.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#64748b;">目前尚無資料</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = list.map((item, idx) => `
+      <tr>
+        <td>${idx + 1}</td>
+        <td><strong>${escapeHtml(item.unit)}</strong></td>
+        <td>${item.manager ? escapeHtml(item.manager) : '<span style="color:#94a3b8;">（未指定 / 由窗口自填）</span>'}</td>
+      </tr>
+    `).join('');
+  }
+
+  function showStatus(elementId, msg, type) {
+    const el = document.getElementById(elementId);
+    el.className = 'status-msg ' + type;
+    el.innerText = msg;
+    el.style.display = 'block';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>2027經典師資培訓報名表</title>
+  <title>2027經典師資培訓報名系統 - 窗口登入</title>
   <style>
     :root {
       --primary: #333333;
@@ -18,8 +18,6 @@
       --error: #dc2626;
       --error-bg: #fef2f2;
       --success: #15803d;
-      --warn: #c2410c;
-      --warn-bg: #fffbeb;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -28,73 +26,14 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text-main);
-      padding: 32px 18px 320px;
+      padding: 32px 18px 100px;
       font-size: 17px;
       line-height: 1.65;
     }
 
     .container { max-width: 760px; margin: 0 auto; }
 
-    #floatingTimer {
-      display: none;
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      z-index: 9999;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1.5px solid #86efac;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
-      padding: 8px 14px;
-      border-radius: 30px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--success);
-      align-items: center;
-      gap: 10px;
-      transition: all 0.25s ease;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    #floatingTimer:hover {
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
-      transform: translateY(-1px);
-    }
-
-    #floatingTimer.warning {
-      background: rgba(255, 251, 235, 0.95);
-      border-color: #fdba74;
-      color: var(--warn);
-      animation: pulseAlert 1.2s infinite alternate;
-    }
-
-    @keyframes pulseAlert {
-      from { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.3); }
-      to { box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.3); }
-    }
-
-    .float-logout-btn {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      color: #475569;
-      font-size: 0.8rem;
-      padding: 3px 8px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 700;
-      margin-left: 4px;
-      transition: all 0.2s;
-    }
-
-    .float-logout-btn:hover {
-      background: #fee2e2;
-      color: #b91c1c;
-      border-color: #fca5a5;
-    }
-
-    .header-card, .auth-card, .instructor-card {
+    .header-card, .auth-card {
       background: var(--card-bg);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
@@ -174,11 +113,6 @@
       font-weight: 700;
     }
 
-    .hl-danger {
-      color: #b91c1c;
-      font-weight: 700;
-    }
-
     .auth-card { border: 2px solid var(--border); }
 
     .auth-title-row {
@@ -197,22 +131,31 @@
       gap: 8px;
     }
 
-    .btn-admin-bypass {
-      background: #f8fafc;
-      border: 1px dashed #94a3b8;
+    .btn-admin-gear {
+      background: transparent;
+      border: 1px solid transparent;
       color: #64748b;
-      font-size: 0.82rem;
-      padding: 4px 10px;
-      border-radius: 6px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       cursor: pointer;
-      font-weight: 600;
-      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
     }
 
-    .btn-admin-bypass:hover {
-      background: #eff6ff;
+    .btn-admin-gear:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
       color: var(--accent);
-      border-color: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    .btn-admin-gear svg {
+      width: 21px;
+      height: 21px;
+      fill: currentColor;
     }
 
     .auth-row { margin-bottom: 16px; }
@@ -229,6 +172,33 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    input[type="text"], input[type="email"], select.field-select {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 1.8px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 17px;
+      background: #fff;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    select.field-select { cursor: pointer; appearance: auto; }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3.5px rgba(158, 42, 43, 0.15);
+    }
+
+    input[readonly], select:disabled {
+      background-color: #f1f5f9;
+      color: #64748b;
+      border-color: #cbd5e1;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
@@ -262,11 +232,7 @@
       background-color: #f0fdf4; 
       color: var(--success); 
       border: 1.5px solid #86efac; 
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+      display: block;
     }
 
     .auth-status-bar.error { 
@@ -276,300 +242,20 @@
       display: block; 
     }
 
-    .btn-relogin {
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      color: #334155;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-    .btn-relogin:hover { background: #f8fafc; border-color: #94a3b8; }
-
-    #formSection {
-      display: none;
-      animation: fadeIn 0.3s ease-in-out;
-    }
-
-    .form-tips-card {
-      background: #eff6ff;
-      border: 1.5px solid #bfdbfe;
-      border-radius: var(--radius);
-      padding: 16px 22px;
-      margin-bottom: 24px;
-      font-size: 1.02rem;
-      color: #1e3a8a;
-      line-height: 1.7;
-    }
-
-    .form-tips-card ul { margin-left: 22px; margin-top: 4px; }
-
-    .instructor-card {
-      border: 1.5px solid #cbd5e1;
-      animation: fadeIn 0.25s ease-in-out;
-    }
-
-    .instructor-card.has-error {
-      border: 2.5px solid var(--error);
-      box-shadow: 0 0 15px rgba(220, 38, 38, 0.25);
-      animation: shake 0.3s ease-in-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      margin-bottom: 20px;
-      border-bottom: 2px solid #e2e8f0;
-    }
-
-    .card-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px 20px;
-    }
-
-    .full-width { grid-column: span 2; }
-
     @media (max-width: 600px) {
       body { padding: 20px 12px 60px; font-size: 16px; }
-      #floatingTimer { top: 10px; right: 10px; padding: 6px 10px; font-size: 0.82rem; }
-      .header-card, .auth-card, .instructor-card { padding: 20px 16px; }
-      .form-grid { grid-template-columns: 1fr; gap: 16px; }
-      .full-width { grid-column: span 1; }
+      .header-card, .auth-card { padding: 20px 16px; }
       h1 { font-size: 1.55rem; }
       .btn-secondary { padding: 0 12px; font-size: 0.92rem; }
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    label.field-label {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 8px;
-    }
-
-    label.field-label span.req { color: #e11d48; margin-left: 2px; }
-
-    input[type="text"], input[type="tel"], input[type="email"], select.field-select {
-      width: 100%;
-      height: 48px;
-      padding: 0 14px;
-      border: 1.8px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 17px;
-      background: #fff;
-      color: var(--text-main);
-      transition: all 0.2s ease;
-    }
-
-    select.field-select { cursor: pointer; appearance: auto; }
-
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.15);
-    }
-
-    input[readonly] {
-      background-color: #f1f5f9;
-      color: #64748b;
-      border-color: #cbd5e1;
-      cursor: not-allowed;
-      user-select: none;
-    }
-
-    .has-error input, .has-error select {
-      border-color: var(--error) !important;
-      background-color: var(--error-bg);
-      animation: shake 0.25s ease-in-out;
-    }
-
-    .has-error .chip-group {
-      border: 2px dashed var(--error);
-      padding: 6px;
-      border-radius: 8px;
-      background-color: var(--error-bg);
-      animation: shake 0.25s ease-in-out;
-    }
-
-    .error-msg {
-      display: none;
-      color: var(--error);
-      font-size: 0.88rem;
-      margin-top: 6px;
-      font-weight: 700;
-    }
-
-    .has-error .error-msg { display: block; }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-4px); }
-      40%, 80% { transform: translateX(4px); }
-    }
-
-    .chip-group { display: flex; flex-wrap: wrap; gap: 10px; }
-
-    .chip-label {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 8px 18px;
-      background: #f1f5f9;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 1rem;
-      color: #334155;
-      font-weight: 500;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.15s ease;
-    }
-
-    .chip-label input { display: none; }
-
-    .chip-label:has(input:checked) {
-      background: #eff6ff;
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .copy-box {
-      background: #f8fafc;
-      border: 1.5px dashed #94a3b8;
-      padding: 12px 16px;
-      border-radius: 8px;
-      margin-bottom: 20px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #334155;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .copy-box input { width: 20px; height: 20px; cursor: pointer; }
-
-    .reminder-card {
-      background: #fffbeb;
-      border: 1.5px solid #fde68a;
-      border-left: 6px solid #f59e0b;
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      margin: 24px 0;
-      color: #1e293b;
-      font-size: 1.02rem;
-      line-height: 1.75;
-    }
-
-    .reminder-title {
-      font-weight: 800;
-      color: #b45309;
-      font-size: 1.18rem;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .reminder-list { margin-left: 22px; padding-left: 0; }
-    .reminder-list > li { margin-bottom: 10px; }
-    .reminder-sub-list { list-style-type: none; margin-left: 0; padding-left: 0; margin-top: 6px; }
-    .reminder-sub-list li { margin-bottom: 6px; color: #334155; }
-
-    .phone-link { color: var(--primary); text-decoration: none; font-weight: 700; }
-    .phone-link:hover { text-decoration: underline; }
-
-    .btn-add {
-      width: 100%;
-      height: 52px;
-      background: #ffffff;
-      border: 2px dashed #64748b;
-      border-radius: var(--radius);
-      color: #334155;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 8px;
-      transition: all 0.2s;
-    }
-
-    .btn-add:hover { background: #f1f5f9; border-color: var(--primary); color: var(--primary); }
-
-    .btn-del {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-submit {
-      width: 100%;
-      height: 56px;
-      background: var(--primary);
-      color: white;
-      border: none;
-      border-radius: var(--radius);
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
-      transition: background 0.2s, transform 0.05s;
-    }
-
-    .btn-submit:hover { background: var(--primary-hover); }
-    .btn-submit:active { transform: scale(0.99); }
-    .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
-
-    #status {
-      text-align: center;
-      margin-top: 16px;
-      font-size: 1.05rem;
-      font-weight: 700;
     }
   </style>
 </head>
 <body>
 
-<div id="floatingTimer" onclick="resetSessionActivity()" title="點擊即可重置延長 3 分鐘">
-  <span id="floatingTimerText">⏳ 倒數 03:00</span>
-  <button type="button" class="float-logout-btn" onclick="event.stopPropagation(); manualLogout();">登出</button>
-</div>
-
 <div class="container">
   <div class="header-card">
     <h1>2027經典師資培訓報名表</h1>
-    <div class="subtitle">請填寫完整資訊以利後續班程安排</div>
+    <div class="subtitle">請先完成單位窗口身分驗證以進入報名表單</div>
     
     <div class="notice-card">
       <div class="notice-title">📌 報名注意事項</div>
@@ -587,161 +273,87 @@
   </div>
 
   <div class="auth-card" id="authCard">
-    <div class="auth-title-row" id="authHeaderTitleRow">
-      <div class="auth-title" id="authHeaderTitle">🔐 單位窗口身分確認與登入</div>
-      <!-- 正式上線若不需管理員測試，可直接移除下方這行 button -->
-      <button type="button" class="btn-admin-bypass" onclick="adminQuickBypass()">🛠 管理員測試</button>
+    <div class="auth-title-row">
+      <div class="auth-title">🔐 單位窗口身分確認與登入</div>
+      <button type="button" class="btn-admin-gear" onclick="goToAdminPage()" title="管理員設定" aria-label="管理員設定">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+        </svg>
+      </button>
     </div>
 
-    <div id="authFieldsContainer">
-      <div class="auth-row">
-        <label class="auth-label">1. 請選擇您代表報名的所屬單位<span style="color:#e11d48;">*</span></label>
-        <select id="authUnit" class="field-select">
-          <option value="" disabled selected>請選擇所屬單位</option>
-          <option value="三重懿德">三重懿德</option>
-          <option value="天濟">天濟</option>
-          <option value="玄恩">玄恩</option>
-          <option value="永合">永合</option>
-          <option value="永誠">永誠</option>
-          <option value="弘德">弘德</option>
-          <option value="和宣">和宣</option>
-          <option value="協和">協和</option>
-          <option value="武聖道合">武聖道合</option>
-          <option value="武聖元妙">武聖元妙</option>
-          <option value="武聖忠孝">武聖忠孝</option>
-          <option value="武聖旭德">武聖旭德</option>
-          <option value="武聖善化">武聖善化</option>
-          <option value="武聖慧恩">武聖慧恩</option>
-          <option value="武聖慧繼">武聖慧繼</option>
-          <option value="武聖義真">武聖義真</option>
-          <option value="武聖忠義">武聖忠義</option>
-          <option value="林口慈慧">林口慈慧</option>
-          <option value="板橋慈惠">板橋慈惠</option>
-          <option value="峨眉">峨眉</option>
-          <option value="國姓懿德">國姓懿德</option>
-          <option value="淨心">淨心</option>
-          <option value="善生">善生</option>
-          <option value="道恩">道恩</option>
-          <option value="道宣">道宣</option>
-          <option value="聖德">聖德</option>
-          <option value="慈明真善">慈明真善</option>
-          <option value="慈明天慈">慈明天慈</option>
-          <option value="慈明懷濟">慈明懷濟</option>
-          <option value="慈明永仁">慈明永仁</option>
-          <option value="慈明忠恕">慈明忠恕</option>
-          <option value="慈明興德">慈明興德</option>
-          <option value="慈明慈恩">慈明慈恩</option>
-          <option value="慈正">慈正</option>
-          <option value="慈愛">慈愛</option>
-          <option value="慈聖">慈聖</option>
-          <option value="易德彌勒">易德彌勒</option>
-          <option value="易德文化">易德文化</option>
-          <option value="易德忠德">易德忠德</option>
-          <option value="易德翕玉">易德翕玉</option>
-          <option value="德化天樂">德化天樂</option>
-          <option value="德化文德">德化文德</option>
-          <option value="德宣">德宣</option>
-          <option value="聚德">聚德</option>
-          <option value="化星">化星</option>
-          <option value="發一光耀">發一光耀</option>
-        </select>
+    <div class="auth-row">
+      <label class="auth-label">1. 請選擇您代表報名的所屬單位<span style="color:#e11d48;">*</span></label>
+      <select id="authUnit" class="field-select" disabled>
+        <option value="" disabled selected>正在載入單位清單...</option>
+      </select>
+    </div>
+    
+    <div class="auth-row">
+      <label class="auth-label">2. 請輸入單位窗口姓名<span style="color:#e11d48;">*</span></label>
+      <div class="auth-input-group">
+        <input type="text" id="authName" placeholder="例：王大明" style="flex: 1; min-width: 220px;">
       </div>
-      
-      <div class="auth-row">
-        <label class="auth-label">2. 請輸入單位窗口姓名<span style="color:#e11d48;">*</span></label>
-        <div class="auth-input-group">
-          <input type="text" id="authName" placeholder="例：王大明" style="flex: 1; min-width: 220px;">
-        </div>
-      </div>
+    </div>
 
-      <div class="auth-row">
-        <label class="auth-label">3. 請輸入單位窗口電子信箱（Email）<span style="color:#e11d48;">*</span></label>
-        <div class="auth-input-group">
-          <input type="email" id="authEmail" placeholder="例：example@gmail.com 或單位信箱" style="flex: 1; min-width: 220px;">
-          <button type="button" class="btn-secondary" id="btnSendOtp" onclick="sendOtp()">發送驗證碼</button>
-        </div>
+    <div class="auth-row">
+      <label class="auth-label">3. 請輸入單位窗口電子信箱（Email）<span style="color:#e11d48;">*</span></label>
+      <div class="auth-input-group">
+        <input type="email" id="authEmail" placeholder="例：example@gmail.com 或單位信箱" style="flex: 1; min-width: 220px;">
+        <button type="button" class="btn-secondary" id="btnSendOtp" onclick="sendOtp()">發送驗證碼</button>
       </div>
+    </div>
 
-      <div class="auth-row" id="otpSection" style="display: none;">
-        <label class="auth-label">4. 請輸入信件中的 6 位數驗證碼</label>
-        <div class="auth-input-group">
-          <input type="text" id="authOtp" placeholder="請輸入 6 位數驗證碼" maxlength="6" inputmode="numeric" style="flex: 1;">
-          <button type="button" class="btn-secondary" id="btnVerifyOtp" onclick="verifyOtp()">驗證並進入表單</button>
-        </div>
+    <div class="auth-row" id="otpSection" style="display: none;">
+      <label class="auth-label">4. 請輸入信件中的 6 位數驗證碼</label>
+      <div class="auth-input-group">
+        <input type="text" id="authOtp" placeholder="請輸入 6 位數驗證碼" maxlength="6" inputmode="numeric" style="flex: 1;" onkeydown="if(event.key==='Enter') verifyOtp()">
+        <button type="button" class="btn-secondary" id="btnVerifyOtp" onclick="verifyOtp()">驗證並進入表單</button>
       </div>
     </div>
 
     <div id="authStatus" class="auth-status-bar"></div>
   </div>
-
-  <div id="formSection">
-    <div class="form-tips-card">
-      <strong>📝 講師資料填寫須知：</strong>
-      <ul>
-        <li>請確實填寫所有標記 <span style="color:#e11d48; font-weight: 800;">*</span> 的必填欄位。</li>
-        <li>出生年次與領命年份請統一填寫<strong>西元年（4位數）</strong>。</li>
-      </ul>
-    </div>
-
-    <form id="mainForm" novalidate>
-      <div id="instructorsContainer"></div>
-
-      <button type="button" id="btnAddInstructor" class="btn-add" onclick="addInstructorCard()">＋ 新增下一位講師</button>
-
-      <div class="reminder-card">
-        <div class="reminder-title">🌿 溫馨提醒</div>
-        <ol class="reminder-list">
-          <li>2027年度經典班培訓內容為<strong>《大學證釋暨白陽聖訓》</strong>，培訓地點：北部(靈隱寺)及中部(武聖宮)。</li>
-          <li>開課日：<span class="hl-badge">2027年2月27日起</span>，每月第四週六進行。</li>
-          <li>各設班佛堂至少三位推薦講師，接受中心排課，推薦講師出席率將影響設班資格。</li>
-          <li>經典班操持、個別講師，<span class="hl-danger">未能全程參與者，請勿報名</span>。</li>
-          <li>
-            參與培訓講師注意事項：
-            <ul class="reminder-sub-list">
-              <li>(1) 請於當日 <strong>07:30 以前完成報到</strong>，超過時間者，不得掛號參班，事先電話知會者除外。</li>
-              <li>(2) 請假：除靈隱中心道務需要奉派出國外，因個人因素或是地區道務需求，請假次數以<strong class="hl-danger">二次為限</strong>；所有師資皆比照此規定，超過次數者即自動退訓，請謹守班規。</li>
-              <li>(3) 本班程<strong>不開放旁聽</strong>。</li>
-            </ul>
-          </li>
-          <li>
-            詢問電話：<br>
-            吳麗安講師 <a href="tel:0919553941" class="phone-link">0919-553941</a>、葉若潔講師 <a href="tel:0961070327" class="phone-link">0961-070327</a>
-          </li>
-        </ol>
-      </div>
-
-      <button type="submit" id="btnSubmit" class="btn-submit">確認並送出報名資料</button>
-      <div id="status"></div>
-    </form>
-  </div>
 </div>
 
 <script>
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwEXOCiCqPsAutsEP6qPBYIgO2EJNxNbnTJ_OgKfSshGVHbDzgSjXhIXvaku0N7zooQ/exec';
-  const COURSE_OPTIONS = ['明德班', '新民班', '至善班', '經典班', '無講授經驗'];
 
-  const SESSION_TIMEOUT_SECONDS = 180;
-  const IDLE_WAIT_SECONDS = 10;
-  let remainingSeconds = SESSION_TIMEOUT_SECONDS;
-  let sessionTimerInterval = null;
-  let idleStartTimeout = null;
-  let isCountingDown = false;
-  let baseLoginMessage = "";
+  document.addEventListener('DOMContentLoaded', loadUnitsFromSheet);
 
-  let cardUniqueId = 0;
-  let verifiedEmail = "";
-  let verifiedUnit = "";
-  let verifiedManager = ""; // 改由後端驗證成功後回傳該單一單位的經理姓名
-  let authToken = "";
+  async function loadUnitsFromSheet() {
+    const unitSelect = document.getElementById('authUnit');
+    try {
+      const resp = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'getUnits' })
+      });
+      const data = await resp.json();
 
-  // 改為向後端 GAS 驗證管理員金鑰，不在前端寫死密碼與名單
-  async function adminQuickBypass() {
-    const key = prompt('請輸入管理員測試金鑰：');
+      if (data.result === 'success' && Array.isArray(data.units)) {
+        unitSelect.innerHTML = '<option value="" disabled selected>請選擇所屬單位</option>';
+        data.units.forEach(u => {
+          const opt = document.createElement('option');
+          opt.value = u;
+          opt.textContent = u;
+          unitSelect.appendChild(opt);
+        });
+        unitSelect.disabled = false;
+      } else {
+        unitSelect.innerHTML = '<option value="" disabled selected>載入失敗，請重新整理網頁</option>';
+      }
+    } catch (err) {
+      unitSelect.innerHTML = '<option value="" disabled selected>網路連線異常，請重新整理</option>';
+    }
+  }
+
+  async function goToAdminPage() {
+    const key = prompt('請輸入管理員金鑰：');
     if (key === null || !key.trim()) return;
 
     const unitSelect = document.getElementById('authUnit');
-    let chosenUnit = unitSelect.value || '和宣';
-    unitSelect.value = chosenUnit;
+    const chosenUnit = unitSelect.value || '';
 
     showAuthStatus('正在驗證管理員金鑰...', 'success');
 
@@ -758,18 +370,11 @@
       const data = await resp.json();
 
       if (data.result === 'success') {
-        verifiedEmail = 'admin-tester@preview.local';
-        verifiedUnit = chosenUnit;
-        verifiedManager = (data.manager || '').trim();
-        authToken = data.token;
-
-        collapseAuthSection(`🛠 管理員模式預覽中！已代表【${chosenUnit}】跳過驗證載入表單。`);
-        document.getElementById('formSection').style.display = 'block';
-        startSessionTimer();
-        initForm();
+        sessionStorage.setItem('ADMIN_TOKEN', data.token);
+        window.location.href = 'admin.html';
       } else {
         document.getElementById('authStatus').style.display = 'none';
-        alert(data.message || '金鑰錯誤，無法跳過驗證！');
+        alert(data.message || '金鑰錯誤，無法進入管理後台！');
       }
     } catch (err) {
       document.getElementById('authStatus').style.display = 'none';
@@ -822,6 +427,7 @@
         nameInput.readOnly = true;
         emailInput.readOnly = true;
         btn.innerText = '已寄送';
+        document.getElementById('authOtp').focus();
       } else {
         showAuthStatus(data.message || '發送失敗', 'error');
         btn.disabled = false;
@@ -858,20 +464,17 @@
       const data = await resp.json();
 
       if (data.result === 'success') {
-        verifiedEmail = email;
-        verifiedUnit = unit;
-        verifiedManager = (data.manager || '').trim(); // 接收後端回傳的該單位經理
-        authToken = data.token;
-
-        collapseAuthSection(`✔ 身分驗證成功！已代表【${unit}】 (窗口：${windowName}) 登入。`);
-        document.getElementById('formSection').style.display = 'block';
-        startSessionTimer();
-
-        if (data.hasHistory && data.instructors && data.instructors.length > 0) {
-          loadExistingData(data.instructors);
-        } else {
-          initForm();
-        }
+        // 將驗證資訊與歷史名單存入 sessionStorage，跳轉至填寫頁面 form.html
+        sessionStorage.setItem('REG_SESSION', JSON.stringify({
+          verifiedEmail: email,
+          verifiedUnit: unit,
+          windowName: windowName,
+          verifiedManager: (data.manager || '').trim(),
+          authToken: data.token,
+          hasHistory: Boolean(data.hasHistory),
+          instructors: data.instructors || []
+        }));
+        window.location.href = 'form.html';
       } else {
         showAuthStatus(data.message || '驗證碼錯誤', 'error');
         btn.disabled = false;
@@ -884,528 +487,12 @@
     }
   }
 
-  function collapseAuthSection(successText) {
-    baseLoginMessage = successText;
-    document.getElementById('authHeaderTitleRow').style.display = 'none';
-    document.getElementById('authFieldsContainer').style.display = 'none';
-    
-    const statusEl = document.getElementById('authStatus');
-    statusEl.className = 'auth-status-bar success';
-    statusEl.innerHTML = `
-      <span>${baseLoginMessage}</span>
-      <button type="button" class="btn-relogin" onclick="manualLogout()">登出 / 切換帳號</button>
-    `;
-    statusEl.style.display = 'flex';
-  }
-
-  function updateFloatingTimerDisplay() {
-    const timerBox = document.getElementById('floatingTimer');
-    const timerText = document.getElementById('floatingTimerText');
-    const minutes = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
-    const seconds = String(remainingSeconds % 60).padStart(2, '0');
-    const isWarning = remainingSeconds <= 45;
-
-    if (!isCountingDown) {
-      timerBox.className = '';
-      timerText.innerHTML = `🟢【${verifiedUnit}】填寫中`;
-      return;
-    }
-
-    if (isWarning) {
-      timerBox.className = 'warning';
-      timerText.innerHTML = `⚠️倒數 ${minutes}:${seconds} (點擊延長)`;
-    } else {
-      timerBox.className = '';
-      timerText.innerHTML = `⏳閒置倒數 ${minutes}:${seconds}`;
-    }
-  }
-
-  function startSessionTimer() {
-    stopSessionTimer();
-    const timerBox = document.getElementById('floatingTimer');
-    timerBox.style.display = 'flex';
-    resetSessionActivity();
-
-    ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll'].forEach(evt => {
-      window.addEventListener(evt, resetSessionActivity, { passive: true });
-    });
-  }
-
-  function resetSessionActivity() {
-    if (!authToken) return;
-
-    remainingSeconds = SESSION_TIMEOUT_SECONDS;
-    isCountingDown = false;
-    updateFloatingTimerDisplay();
-
-    if (sessionTimerInterval) {
-      clearInterval(sessionTimerInterval);
-      sessionTimerInterval = null;
-    }
-    if (idleStartTimeout) {
-      clearTimeout(idleStartTimeout);
-    }
-
-    idleStartTimeout = setTimeout(() => {
-      isCountingDown = true;
-      updateFloatingTimerDisplay();
-      sessionTimerInterval = setInterval(() => {
-        remainingSeconds--;
-        if (remainingSeconds <= 0) {
-          handleSessionTimeout();
-        } else {
-          updateFloatingTimerDisplay();
-        }
-      }, 1000);
-    }, IDLE_WAIT_SECONDS * 1000);
-  }
-
-  function stopSessionTimer() {
-    if (sessionTimerInterval) {
-      clearInterval(sessionTimerInterval);
-      sessionTimerInterval = null;
-    }
-    if (idleStartTimeout) {
-      clearTimeout(idleStartTimeout);
-      idleStartTimeout = null;
-    }
-    isCountingDown = false;
-
-    const timerBox = document.getElementById('floatingTimer');
-    if (timerBox) timerBox.style.display = 'none';
-
-    ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll'].forEach(evt => {
-      window.removeEventListener(evt, resetSessionActivity);
-    });
-  }
-
-  function handleSessionTimeout() {
-    stopSessionTimer();
-    resetAuthSection();
-    alert('⏱ 系統提醒：您已閒置超過 3 分鐘未進行操作，基於資料安全已自動登出！如需繼續填寫請重新登入。');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function manualLogout() {
-    if (confirm('確定要登出並切換帳號嗎？尚未送出的修改將不會被保存。')) {
-      stopSessionTimer();
-      resetAuthSection();
-    }
-  }
-
-  function resetAuthSection() {
-    stopSessionTimer();
-    document.getElementById('authHeaderTitleRow').style.display = 'flex';
-    document.getElementById('authFieldsContainer').style.display = 'block';
-    document.getElementById('authStatus').style.display = 'none';
-    
-    const unitSelect = document.getElementById('authUnit');
-    const nameInput = document.getElementById('authName');
-    const emailInput = document.getElementById('authEmail');
-    const btnSend = document.getElementById('btnSendOtp');
-
-    unitSelect.disabled = false;
-    nameInput.readOnly = false;
-    nameInput.value = '';
-    emailInput.readOnly = false;
-    btnSend.disabled = false;
-    btnSend.innerText = '發送驗證碼';
-
-    document.getElementById('otpSection').style.display = 'none';
-    document.getElementById('formSection').style.display = 'none';
-
-    verifiedEmail = "";
-    verifiedUnit = "";
-    verifiedManager = "";
-    authToken = "";
-  }
-
   function showAuthStatus(msg, type) {
     const el = document.getElementById('authStatus');
     el.className = 'auth-status-bar ' + type;
     el.innerText = msg;
     el.style.display = 'block';
   }
-
-  function loadExistingData(list) {
-    const container = document.getElementById('instructorsContainer');
-    container.innerHTML = '';
-    cardUniqueId = 0;
-
-    list.forEach(inst => {
-      addInstructorCard();
-      const currentCard = container.lastElementChild;
-      const uid = currentCard.id.replace('card-', '');
-
-      currentCard.querySelector('.field-name').value = inst.name || '';
-      currentCard.querySelector('.field-birthYear').value = inst.birthYear || '';
-      currentCard.querySelector('.field-appointedYear').value = inst.appointedYear || '';
-      
-      if (inst.manager !== undefined && inst.manager !== null) {
-        currentCard.querySelector('.field-manager').value = inst.manager;
-      }
-      
-      currentCard.querySelector('.field-altar').value = inst.altar || '';
-      currentCard.querySelector('.field-mobile').value = inst.mobile || '';
-      currentCard.querySelector('.field-tel').value = inst.tel || '';
-      currentCard.querySelector('.field-address').value = inst.address || '';
-
-      if (inst.gender) {
-        const gRadio = currentCard.querySelector(`input[name="gender_${uid}"][value="${inst.gender}"]`);
-        if (gRadio) gRadio.checked = true;
-      }
-      if (inst.category) {
-        const cRadio = currentCard.querySelector(`input[name="category_${uid}"][value="${inst.category}"]`);
-        if (cRadio) cRadio.checked = true;
-      }
-      if (inst.location) {
-        const lRadio = currentCard.querySelector(`input[name="location_${uid}"][value="${inst.location}"]`);
-        if (lRadio) lRadio.checked = true;
-      }
-      if (Array.isArray(inst.courses)) {
-        inst.courses.forEach(c => {
-          const cb = currentCard.querySelector(`input[name="courses_${uid}"][value="${c}"]`);
-          if (cb) cb.checked = true;
-        });
-      }
-    });
-  }
-
-  function createCardHTML(uid, displayIndex) {
-    const isFirst = displayIndex === 1;
-    const defaultManager = verifiedManager;
-    const hasAutoManager = defaultManager !== '';
-
-    return `
-      <div class="instructor-card" id="card-${uid}">
-        <div class="card-header">
-          <div class="card-title">講師 <span class="card-num">${displayIndex}</span> 基本資料</div>
-          ${!isFirst ? `<button type="button" class="btn-del" onclick="removeInstructorCard('${uid}')">刪除</button>` : ''}
-        </div>
-
-        ${!isFirst ? `
-          <label class="copy-box">
-            <input type="checkbox" onchange="toggleCopyPrevious(this)">
-            同上一位資料（所屬經理、設班公壇、培訓地點）
-          </label>
-        ` : ''}
-
-        <div class="form-grid">
-          <div class="form-group" data-field="name">
-            <label class="field-label">姓名<span class="req">*</span></label>
-            <input type="text" class="field-name" placeholder="請輸入姓名" oninput="clearError(this)">
-            <span class="error-msg">請填寫姓名</span>
-          </div>
-
-          <div class="form-group" data-field="gender">
-            <label class="field-label">性別<span class="req">*</span></label>
-            <div class="chip-group">
-              <label class="chip-label"><input type="radio" name="gender_${uid}" value="乾" onchange="clearError(this)"> 乾 </label>
-              <label class="chip-label"><input type="radio" name="gender_${uid}" value="坤" onchange="clearError(this)"> 坤 </label>
-            </div>
-            <span class="error-msg">請選擇性別</span>
-          </div>
-
-          <div class="form-group" data-field="birthYear">
-            <label class="field-label">出生年次 (西元)<span class="req">*</span></label>
-            <input type="text" class="field-birthYear" placeholder="請輸入西元年（例：1986）" maxlength="4" inputmode="numeric" oninput="clearError(this)">
-            <span class="error-msg">請輸入4位西元年份（例：1986）</span>
-          </div>
-
-          <div class="form-group" data-field="appointedYear">
-            <label class="field-label">領命年份 (西元)<span class="req">*</span></label>
-            <input type="text" class="field-appointedYear" placeholder="請輸入西元年（例：2015）" maxlength="4" inputmode="numeric" oninput="clearError(this)">
-            <span class="error-msg">請輸入4位西元年份（例：2015）</span>
-          </div>
-
-          <div class="form-group full-width" data-field="category">
-            <label class="field-label">師資類別<span class="req">*</span></label>
-            <div class="chip-group">
-              <label class="chip-label"><input type="radio" name="category_${uid}" value="操持講師" onchange="clearError(this)"> 操持講師</label>
-              <label class="chip-label"><input type="radio" name="category_${uid}" value="個別講師" onchange="clearError(this)"> 個別講師</label>
-              <label class="chip-label"><input type="radio" name="category_${uid}" value="推薦講師" onchange="clearError(this)"> 推薦講師</label>
-            </div>
-            <span class="error-msg">請選擇師資類別</span>
-          </div>
-
-          <div class="form-group">
-            <label class="field-label">所屬單位</label>
-            <input type="text" class="field-unit" value="${verifiedUnit}" readonly tabindex="-1">
-          </div>
-
-          <div class="form-group" data-field="manager">
-            <label class="field-label">所屬經理(敬稱略)<span class="req">*</span></label>
-            <input type="text" class="field-manager" value="${defaultManager}" 
-              placeholder="${hasAutoManager ? '系統自動帶出' : '請輸入所屬經理姓名'}" 
-              ${hasAutoManager ? 'readonly tabindex="-1"' : 'oninput="clearError(this)"'}>
-            <span class="error-msg">請填寫所屬經理</span>
-          </div>
-
-          <div class="form-group" data-field="altar">
-            <label class="field-label">設班公壇<span class="req">*</span></label>
-            <input type="text" class="field-altar" placeholder="請輸入公壇名稱" oninput="clearError(this)">
-            <span class="error-msg">請輸入設班公壇</span>
-          </div>
-
-          <div class="form-group" data-field="location">
-            <label class="field-label">培訓地點<span class="req">*</span></label>
-            <div class="chip-group">
-              <label class="chip-label"><input type="radio" name="location_${uid}" value="靈隱寺" onchange="clearError(this)"> 靈隱寺</label>
-              <label class="chip-label"><input type="radio" name="location_${uid}" value="武聖宮" onchange="clearError(this)"> 武聖宮</label>
-            </div>
-            <span class="error-msg">請選擇培訓地點</span>
-          </div>
-
-          <div class="form-group full-width" data-field="courses">
-            <label class="field-label">曾經講授過之中心班程 (可多選)<span class="req">*</span></label>
-            <div class="chip-group">
-              ${COURSE_OPTIONS.map(c => `
-                <label class="chip-label"><input type="checkbox" name="courses_${uid}" value="${c}" onchange="handleCourseChange(this); clearError(this)"> ${c}</label>
-              `).join('')}
-            </div>
-            <span class="error-msg">請至少勾選一項班程（若無經驗請勾選「無講授經驗」）</span>
-          </div>
-
-          <div class="form-group" data-field="mobile">
-            <label class="field-label">電話(手機)<span class="req">*</span></label>
-            <input type="tel" class="field-mobile" placeholder="09xxxxxxxx" maxlength="10" oninput="clearError(this)">
-            <span class="error-msg">請輸入正確的09開頭10位手機號碼</span>
-          </div>
-
-          <div class="form-group">
-            <label class="field-label">電話(市話)</label>
-            <input type="tel" class="field-tel" placeholder="02-xxxxxxxx（選填）">
-          </div>
-
-          <div class="form-group full-width" data-field="address">
-            <label class="field-label">通訊地址<span class="req">*</span></label>
-            <input type="text" class="field-address" placeholder="請輸入到路即可" oninput="clearError(this)">
-            <span class="error-msg">請輸入通訊地址</span>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  function handleCourseChange(checkboxEl) {
-    const card = checkboxEl.closest('.instructor-card');
-    const uid = card.id.replace('card-', '');
-    const checkboxes = card.querySelectorAll(`input[name="courses_${uid}"]`);
-
-    if (checkboxEl.value === '無講授經驗' && checkboxEl.checked) {
-      checkboxes.forEach(cb => { if (cb.value !== '無講授經驗') cb.checked = false; });
-    } else if (checkboxEl.checked && checkboxEl.value !== '無講授經驗') {
-      const noneCheckbox = Array.from(checkboxes).find(cb => cb.value === '無講授經驗');
-      if (noneCheckbox) noneCheckbox.checked = false;
-    }
-  }
-
-  function clearError(el) {
-    const formGroup = el.closest('.form-group');
-    if (formGroup) formGroup.classList.remove('has-error');
-    const card = el.closest('.instructor-card');
-    if (card) card.classList.remove('has-error');
-  }
-
-  function reorderCardTitles() {
-    const cards = document.querySelectorAll('.instructor-card');
-    cards.forEach((card, index) => {
-      const numSpan = card.querySelector('.card-num');
-      if (numSpan) numSpan.innerText = index + 1;
-    });
-  }
-
-  function addInstructorCard() {
-    cardUniqueId++;
-    const container = document.getElementById('instructorsContainer');
-    const currentCount = container.querySelectorAll('.instructor-card').length + 1;
-    const div = document.createElement('div');
-    div.innerHTML = createCardHTML(cardUniqueId, currentCount);
-    container.appendChild(div.firstElementChild);
-  }
-
-  function removeInstructorCard(uid) {
-    const card = document.getElementById(`card-${uid}`);
-    if (card) {
-      card.remove();
-      reorderCardTitles();
-    }
-  }
-
-  function toggleCopyPrevious(checkboxEl) {
-    const currentCard = checkboxEl.closest('.instructor-card');
-    const prevCard = currentCard.previousElementSibling;
-    if (!prevCard || !prevCard.classList.contains('instructor-card')) return;
-
-    if (checkboxEl.checked) {
-      const prevManager = prevCard.querySelector('.field-manager');
-      const curManager = currentCard.querySelector('.field-manager');
-      if (prevManager && curManager && !curManager.readOnly) {
-        curManager.value = prevManager.value;
-        clearError(curManager);
-      }
-
-      const curAltar = currentCard.querySelector('.field-altar');
-      curAltar.value = prevCard.querySelector('.field-altar').value;
-      clearError(curAltar);
-
-      const prevLoc = prevCard.querySelector('input[name^="location_"]:checked');
-      if (prevLoc) {
-        const targetRadio = currentCard.querySelector(`input[name^="location_"][value="${prevLoc.value}"]`);
-        if (targetRadio) { 
-          targetRadio.checked = true; 
-          clearError(targetRadio); 
-        }
-      }
-    }
-  }
-
-  function initForm() {
-    const container = document.getElementById('instructorsContainer');
-    container.innerHTML = '';
-    cardUniqueId = 0;
-    addInstructorCard();
-  }
-
-  function validateForm() {
-    let isValid = true;
-    let firstErrorElement = null;
-    const cards = document.querySelectorAll('.instructor-card');
-
-    cards.forEach(card => {
-      const uid = card.id.replace('card-', '');
-
-      const checkField = (selector, condition) => {
-        const group = card.querySelector(selector);
-        if (!group) return;
-        if (!condition()) {
-          group.classList.add('has-error');
-          isValid = false;
-          if (!firstErrorElement) firstErrorElement = group;
-        } else {
-          group.classList.remove('has-error');
-        }
-      };
-
-      checkField('[data-field="name"]', () => card.querySelector('.field-name').value.trim() !== '');
-      checkField('[data-field="gender"]', () => card.querySelector(`input[name="gender_${uid}"]:checked`) !== null);
-      checkField('[data-field="birthYear"]', () => /^[12][0-9]{3}$/.test(card.querySelector('.field-birthYear').value.trim()));
-      checkField('[data-field="appointedYear"]', () => /^[12][0-9]{3}$/.test(card.querySelector('.field-appointedYear').value.trim()));
-      checkField('[data-field="category"]', () => card.querySelector(`input[name="category_${uid}"]:checked`) !== null);
-      checkField('[data-field="manager"]', () => card.querySelector('.field-manager').value.trim() !== '');
-      checkField('[data-field="altar"]', () => card.querySelector('.field-altar').value.trim() !== '');
-      checkField('[data-field="location"]', () => card.querySelector(`input[name="location_${uid}"]:checked`) !== null);
-      checkField('[data-field="courses"]', () => card.querySelectorAll(`input[name="courses_${uid}"]:checked`).length > 0);
-      checkField('[data-field="mobile"]', () => /^09[0-9]{8}$/.test(card.querySelector('.field-mobile').value.trim()));
-      checkField('[data-field="address"]', () => card.querySelector('.field-address').value.trim() !== '');
-    });
-
-    if (!isValid && firstErrorElement) {
-      firstErrorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      const focusTarget = firstErrorElement.querySelector('input, select');
-      if (focusTarget) focusTarget.focus();
-    }
-    return isValid;
-  }
-
-  document.getElementById('mainForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    if (!verifiedEmail || !authToken || !verifiedUnit) {
-      alert('請先在上方完成單位與窗口驗證登入！');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    if (!validateForm()) return;
-
-    const cards = document.querySelectorAll('.instructor-card');
-    const seenNames = new Map();
-    let hasDuplicate = false;
-
-    for (const card of cards) {
-      const nameInput = card.querySelector('.field-name');
-      const name = nameInput.value.trim();
-      
-      if (seenNames.has(name)) {
-        alert(`您好，【${verifiedUnit}】的「${name}」講師已經有報名過了，請確認後再報名。`);
-        card.classList.add('has-error');
-        nameInput.closest('.form-group').classList.add('has-error');
-        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        
-        const origCard = seenNames.get(name);
-        origCard.classList.add('has-error');
-        setTimeout(() => {
-          card.classList.remove('has-error');
-          origCard.classList.remove('has-error');
-        }, 4000);
-        
-        hasDuplicate = true;
-        break;
-      }
-      seenNames.set(name, card);
-    }
-
-    if (hasDuplicate) return;
-
-    const instructors = [];
-    cards.forEach(card => {
-      const uid = card.id.replace('card-', '');
-      const courses = Array.from(card.querySelectorAll(`input[name="courses_${uid}"]:checked`)).map(cb => cb.value);
-      const genderEl = card.querySelector(`input[name="gender_${uid}"]:checked`);
-      const catEl = card.querySelector(`input[name="category_${uid}"]:checked`);
-      const locEl = card.querySelector(`input[name="location_${uid}"]:checked`);
-
-      instructors.push({
-        name: card.querySelector('.field-name').value.trim(),
-        gender: genderEl ? genderEl.value : '',
-        birthYear: card.querySelector('.field-birthYear').value.trim(),
-        appointedYear: card.querySelector('.field-appointedYear').value.trim(),
-        category: catEl ? catEl.value : '',
-        unit: verifiedUnit,
-        manager: card.querySelector('.field-manager').value.trim(),
-        altar: card.querySelector('.field-altar').value.trim(),
-        location: locEl ? locEl.value : '',
-        courses: courses,
-        mobile: card.querySelector('.field-mobile').value.trim(),
-        tel: card.querySelector('.field-tel').value.trim(),
-        address: card.querySelector('.field-address').value.trim()
-      });
-    });
-
-    const btnSubmit = document.getElementById('btnSubmit');
-    btnSubmit.disabled = true;
-    btnSubmit.innerText = '資料傳送與寄件中，請稍候...';
-
-    try {
-      const resp = await fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'submitForm',
-          email: verifiedEmail,
-          unit: verifiedUnit,
-          token: authToken,
-          instructors: instructors
-        })
-      });
-
-      const res = await resp.json();
-      if (res.result === 'success') {
-        alert(`報名/修改成功！已完成 ${instructors.length} 位講師登記，確認信件已同步寄至 ${verifiedEmail}。`);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        collapseAuthSection(`✔ 【${verifiedUnit}】資料已於 ${new Date().toLocaleTimeString()} 儲存成功，確認信件已送出。`);
-        initForm();
-      } else {
-        alert('儲存失敗：' + (res.message || '未知錯誤'));
-      }
-    } catch (err) {
-      alert('連線失敗，請檢查網路連線後再試。');
-    } finally {
-      btnSubmit.disabled = false;
-      btnSubmit.innerText = '確認並送出報名資料';
-    }
-  });
 </script>
 </body>
 </html>
