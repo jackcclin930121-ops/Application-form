@@ -274,7 +274,7 @@
 
   <div class="auth-card" id="authCard">
     <div class="auth-title-row">
-      <div class="auth-title">🔐 單位窗口身分確認與登入</div>
+      <div class="auth-title" id="authTitleText">🔐 單位窗口身分確認與登入</div>
       <button type="button" class="btn-admin-gear" onclick="goToAdminPage()" title="管理員設定" aria-label="管理員設定">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
@@ -282,44 +282,78 @@
       </button>
     </div>
 
-    <div class="auth-row">
-      <label class="auth-label">1. 請選擇您代表報名的所屬單位<span style="color:#e11d48;">*</span></label>
-      <select id="authUnit" class="field-select" disabled>
-        <option value="" disabled selected>正在載入單位清單...</option>
-      </select>
-    </div>
-    
-    <div class="auth-row">
-      <label class="auth-label">2. 請輸入單位窗口姓名<span style="color:#e11d48;">*</span></label>
-      <div class="auth-input-group">
-        <input type="text" id="authName" placeholder="例：王大明" style="flex: 1; min-width: 220px;">
+    <!-- 報名截止提示區塊（時間到自動顯示） -->
+    <div id="closedBanner" style="display: none; text-align: center; padding: 32px 16px; background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 10px;">
+      <div style="font-size: 2rem; margin-bottom: 8px;">⛔</div>
+      <div style="font-size: 1.35rem; font-weight: 800; color: #b91c1c; margin-bottom: 8px;">報名已截止</div>
+      <div style="font-size: 1rem; color: #7f1d1d; line-height: 1.6;">
+        2027經典師資培訓報名已於 <strong>2026/12/31 24:00</strong> 結束。<br>
+        如有疑問請洽：吳麗安講師 0919-553941、葉若潔講師 0961-070327
       </div>
     </div>
 
-    <div class="auth-row">
-      <label class="auth-label">3. 請輸入單位窗口電子信箱（Email）<span style="color:#e11d48;">*</span></label>
-      <div class="auth-input-group">
-        <input type="email" id="authEmail" placeholder="例：example@gmail.com 或單位信箱" style="flex: 1; min-width: 220px;">
-        <button type="button" class="btn-secondary" id="btnSendOtp" onclick="sendOtp()">發送驗證碼</button>
+    <div id="authFieldsContainer">
+      <div class="auth-row">
+        <label class="auth-label">1. 請選擇您代表報名的所屬單位<span style="color:#e11d48;">*</span></label>
+        <select id="authUnit" class="field-select" disabled>
+          <option value="" disabled selected>正在載入單位清單...</option>
+        </select>
       </div>
-    </div>
-
-    <div class="auth-row" id="otpSection" style="display: none;">
-      <label class="auth-label">4. 請輸入信件中的 6 位數驗證碼</label>
-      <div class="auth-input-group">
-        <input type="text" id="authOtp" placeholder="請輸入 6 位數驗證碼" maxlength="6" inputmode="numeric" style="flex: 1;" onkeydown="if(event.key==='Enter') verifyOtp()">
-        <button type="button" class="btn-secondary" id="btnVerifyOtp" onclick="verifyOtp()">驗證並進入表單</button>
+      
+      <div class="auth-row">
+        <label class="auth-label">2. 請輸入單位窗口姓名<span style="color:#e11d48;">*</span></label>
+        <div class="auth-input-group">
+          <input type="text" id="authName" placeholder="例：王大明" style="flex: 1; min-width: 220px;">
+        </div>
       </div>
-    </div>
 
-    <div id="authStatus" class="auth-status-bar"></div>
+      <div class="auth-row">
+        <label class="auth-label">3. 請輸入單位窗口電子信箱（Email）<span style="color:#e11d48;">*</span></label>
+        <div class="auth-input-group">
+          <input type="email" id="authEmail" placeholder="例：example@gmail.com 或單位信箱" style="flex: 1; min-width: 220px;">
+          <button type="button" class="btn-secondary" id="btnSendOtp" onclick="sendOtp()">發送驗證碼</button>
+        </div>
+      </div>
+
+      <div class="auth-row" id="otpSection" style="display: none;">
+        <label class="auth-label">4. 請輸入信件中的 6 位數驗證碼</label>
+        <div class="auth-input-group">
+          <input type="text" id="authOtp" placeholder="請輸入 6 位數驗證碼" maxlength="6" inputmode="numeric" style="flex: 1;" onkeydown="if(event.key==='Enter') verifyOtp()">
+          <button type="button" class="btn-secondary" id="btnVerifyOtp" onclick="verifyOtp()">驗證並進入表單</button>
+        </div>
+      </div>
+
+      <div id="authStatus" class="auth-status-bar"></div>
+    </div>
   </div>
 </div>
 
 <script>
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwEXOCiCqPsAutsEP6qPBYIgO2EJNxNbnTJ_OgKfSshGVHbDzgSjXhIXvaku0N7zooQ/exec';
+  // 台灣時間 2027/01/01 00:00:00（即 2026/12/31 晚上 12 點過後）
+  const REGISTRATION_DEADLINE = new Date('2027-01-01T00:00:00+08:00').getTime();
 
-  document.addEventListener('DOMContentLoaded', loadUnitsFromSheet);
+  function checkRegistrationDeadline() {
+    if (Date.now() >= REGISTRATION_DEADLINE) {
+      document.getElementById('closedBanner').style.display = 'block';
+      document.getElementById('authFieldsContainer').style.display = 'none';
+      document.getElementById('authTitleText').innerText = '📢 報名狀態公告';
+      return true;
+    }
+    return false;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!checkRegistrationDeadline()) {
+      loadUnitsFromSheet();
+      // 若使用者在 23:59 開著網頁，時間一過 00:00 會自動切換為已截止畫面
+      const deadlineTimer = setInterval(() => {
+        if (checkRegistrationDeadline()) {
+          clearInterval(deadlineTimer);
+        }
+      }, 1000);
+    }
+  });
 
   async function loadUnitsFromSheet() {
     const unitSelect = document.getElementById('authUnit');
@@ -383,6 +417,8 @@
   }
 
   async function sendOtp() {
+    if (checkRegistrationDeadline()) return;
+
     const unitSelect = document.getElementById('authUnit');
     const nameInput = document.getElementById('authName');
     const emailInput = document.getElementById('authEmail');
@@ -441,6 +477,8 @@
   }
 
   async function verifyOtp() {
+    if (checkRegistrationDeadline()) return;
+
     const unit = document.getElementById('authUnit').value;
     const windowName = document.getElementById('authName').value.trim();
     const email = document.getElementById('authEmail').value.trim().toLowerCase();
